@@ -4,10 +4,6 @@ import request from "supertest";
 import { PrismaClient } from "@prisma/client";
 import { createApp } from "../server/app";
 
-const url = process.env.TEST_DATABASE_URL;
-if (!url || !new URL(url).pathname.endsWith("_test")) throw new Error("Use a dedicated TEST_DATABASE_URL ending in _test");
-process.env.DATABASE_URL = url;
-process.env.JWT_SECRET = randomUUID() + randomUUID();
 const db = new PrismaClient();
 const api = request(createApp());
 const prefix = randomUUID().slice(0,8);

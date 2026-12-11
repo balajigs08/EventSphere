@@ -1,3 +1,4 @@
+import { events } from "./events";
 import express from "express";
 import { identity } from "./auth";
 import { errors } from "./http";
@@ -8,6 +9,7 @@ export function createApp() {
   const auth = identity(process.env.JWT_SECRET ?? "");
   app.use("/api/auth",auth.router);
   app.use("/api",auth.protect);
+  app.use("/api/events",events);
   app.use(errors);
   return app;
 }
