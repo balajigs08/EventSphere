@@ -32,11 +32,6 @@ export const errors: ErrorRequestHandler = (error, _req, res, _next) => {
           : "That email address is already registered.",
       );
     if (error.code === "P2025") error = new Problem(404, "Record not found.");
-    if (error.code === "P2003")
-      error = new Problem(
-        409,
-        "This event has booking history and cannot be deleted.",
-      );
   }
   const status =
     error instanceof Problem

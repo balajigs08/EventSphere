@@ -41,6 +41,7 @@ events.get(["/", "/search"], async (req, res) => {
   res.json(
     await db.event.findMany({
       where: {
+        removedAt: null,
         startsAt: { gt: new Date(), gte: f.from, lte: f.to },
         priceCents: { gte: f.minPriceCents, lte: f.maxPriceCents },
         name: { contains: f.name, mode: "insensitive" },
@@ -62,7 +63,10 @@ events.put("/:id", admin, async (req, res) => {
     .refine((v) => Object.keys(v).length > 0, "Provide event details")
     .parse(req.body);
   res.json(
-    await db.event.update({ where: { id: String(req.params.id) }, data }),
+    await db.event.update({
+      where: { id: String(req.params.id), removedAt: null },
+      data,
+    }),
   );
 });
 events.post("/:id/add-seats", admin, async (req, res) => {
@@ -85,14 +89,9 @@ events.post("/:id/add-seats", admin, async (req, res) => {
 });
 events.delete("/:id", admin, async (req, res) => {
   const id = String(req.params.id);
-  await db.$transaction(async (tx) => {
-    await lockEvent(tx, id);
-    if (await tx.booking.count({ where: { eventId: id } }))
-      throw new Problem(
-        409,
-        "This event has booking history and cannot be deleted.",
-      );
-    await tx.event.delete({ where: { id } });
+  await db.event.update({
+    where: { id, removedAt: null },
+    data: { removedAt: new Date() },
   });
   res.sendStatus(204);
 });

@@ -163,8 +163,8 @@ export function Dialog({
         )}
         {kind === "delete" && (
           <p>
-            This permanently removes the event. Events with booking history are
-            protected.
+            Remove this event from sale? Existing tickets stay in their owners’
+            booking histories.
           </p>
         )}
         {action.kind === "cancel" && (

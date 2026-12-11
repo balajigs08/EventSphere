@@ -122,7 +122,7 @@ describe("event catalogue", () => {
       ).body.seats,
     ).toBe(5);
     await api.delete(path).set(bearer(adminToken)).expect(204);
-    await book(created.body.id,1).expect(404);
+    await book(created.body.id, 1).expect(404);
   });
   it("rejects duplicate codes on create and update", async () => {
     const a = await fixture(),
@@ -291,20 +291,28 @@ describe("inventory boundaries", () => {
   });
 });
 
-it("removes a booked event from sale and preserves the owner's ticket and cancellation rights",async()=>{
-  const ev=await fixture();
-  const {body:b}=await book(ev.id,1).expect(201);
-  const path="/api/events/"+ev.id;
+it("removes a booked event from sale and preserves the owner's ticket and cancellation rights", async () => {
+  const ev = await fixture();
+  const { body: b } = await book(ev.id, 1).expect(201);
+  const path = "/api/events/" + ev.id;
   await api.delete(path).set(bearer(adminToken)).expect(204);
-  for(const url of ["/api/events","/api/events/search"]){
-    const list=await api.get(url).set(bearer(token)).expect(200);
-    expect(list.body.map((e:{id:string})=>e.id)).not.toContain(ev.id);
+  for (const url of ["/api/events", "/api/events/search"]) {
+    const list = await api.get(url).set(bearer(token)).expect(200);
+    expect(list.body.map((e: { id: string }) => e.id)).not.toContain(ev.id);
   }
-  await book(ev.id,1).expect(404);
-  await api.put(path).set(bearer(adminToken)).send({name:"Revive"}).expect(404);
-  await api.post(path+"/add-seats").set(bearer(adminToken)).send({seats:2}).expect(404);
-  const mine=await api.get("/api/bookings/me").set(bearer(token)).expect(200);
-  expect(mine.body.some((item:{id:string})=>item.id===b.id)).toBe(true);
+  await book(ev.id, 1).expect(404);
+  await api
+    .put(path)
+    .set(bearer(adminToken))
+    .send({ name: "Revive" })
+    .expect(404);
+  await api
+    .post(path + "/add-seats")
+    .set(bearer(adminToken))
+    .send({ seats: 2 })
+    .expect(404);
+  const mine = await api.get("/api/bookings/me").set(bearer(token)).expect(200);
+  expect(mine.body.some((item: { id: string }) => item.id === b.id)).toBe(true);
   await cancel(b.id).expect(200);
   expect(await seats(ev.id)).toBe(3);
 });

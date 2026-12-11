@@ -57,7 +57,7 @@ bookings.post("/bookings/:id/cancel", async (req, res) => {
     const previous = await tx.booking.findUniqueOrThrow({ where: { id } });
     if (previous.userId !== res.locals.user.id)
       throw new Problem(403, "Only the booking owner can cancel.");
-    const event = await lockEvent(tx, previous.eventId);
+    const event = await lockEvent(tx, previous.eventId, "includingRemoved");
     if (event.startsAt <= new Date())
       throw new Problem(409, "This event has started.");
     const changed = await tx.booking.updateMany({

@@ -32,6 +32,7 @@ model Event {
   venue      String
   category   String
   startsAt   DateTime  @db.Timestamptz(3)
+  removedAt  DateTime? @db.Timestamptz(3)
   priceCents Int
   seats      Int
   bookings   Booking[]
