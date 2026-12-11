@@ -9,7 +9,7 @@ const api = request(createApp());
 const prefix = randomUUID().slice(0,8);
 const credentials = {email: prefix+"@example.test",password:"local-test-password"};
 let token: string;
-afterAll(async () => { await db.user.deleteMany({where:{email:{startsWith:prefix}}}); await db.$disconnect(); });
+
 
 describe("identity", () => {
   it("registers a customer, ignores an attempted role assignment and stores a hash", async () => {
@@ -45,7 +45,7 @@ beforeAll(async()=>{
   await db.user.update({where:{email:adminCred.email},data:{role:"ADMIN"}});
   adminToken=res.body.token;
 });
-afterAll(async()=>{await db.event.deleteMany({where:{code:{startsWith:prefix.toUpperCase()}}});await db.$disconnect();});
+afterAll(async()=>{await db.booking.deleteMany({where:{user:{email:{startsWith:prefix}}}});await db.user.deleteMany({where:{email:{startsWith:prefix}}});await db.event.deleteMany({where:{code:{startsWith:prefix.toUpperCase()}}});await db.$disconnect();});
 describe("event catalogue",()=>{
   it("restricts every inventory management operation to administrators",async()=>{
     const ev=await fixture();
@@ -76,5 +76,49 @@ describe("event catalogue",()=>{
     expect(search.body.map((e:{id:string})=>e.id)).toEqual([a.id]);
     await api.get("/api/events/search").set(bearer(token)).query({from:"oops"}).expect(400);
     await api.get("/api/events/search").set(bearer(token)).query({minPriceCents:20,maxPriceCents:10}).expect(400);
+  });
+});
+
+const book=(eventId:string,tickets:unknown)=>api.post("/api/events/"+eventId+"/book").set(bearer(token)).send({tickets});
+const cancel=(id:string,owner=token)=>api.post("/api/bookings/"+id+"/cancel").set(bearer(owner));
+const seats=async(id:string)=>(await db.event.findUniqueOrThrow({where:{id}})).seats;
+describe("booking ledger",()=>{
+  it("records immutable purchase values and isolates each user's history",async()=>{
+    const ev=await fixture();
+    const {body:b}=await book(ev.id,2).expect(201);
+    expect(b).toMatchObject({tickets:2,unitPriceCents:12550,totalCents:25100,status:"CONFIRMED",eventId:ev.id});
+    expect(Date.parse(b.bookedAt)).toBeGreaterThan(0);
+    await api.put("/api/events/"+ev.id).set(bearer(adminToken)).send({priceCents:1}).expect(200);
+    expect((await api.get("/api/bookings/me").set(bearer(token))).body).toEqual(expect.arrayContaining([expect.objectContaining({id:b.id,totalCents:25100})]));
+    expect((await api.get("/api/bookings/me").set(bearer(adminToken))).body).toEqual([]);
+    await cancel(b.id,adminToken).expect(403);
+    await api.delete("/api/events/"+ev.id).set(bearer(adminToken)).expect(409);
+    expect(await seats(ev.id)).toBe(1);
+  });
+  it("rejects invalid requests without touching inventory",async()=>{
+    const ev=await fixture();
+    for(const n of [0,-1,1.5,"2",null]) await book(ev.id,n).expect(400);
+    await book(ev.id,4).expect(409);
+    expect(await seats(ev.id)).toBe(3);
+    expect(await db.booking.count({where:{eventId:ev.id}})).toBe(0);
+  });
+  it("serializes purchases for the last seat and repeated cancellation",async()=>{
+    const ev=await fixture({seats:1});
+    const results=await Promise.all([book(ev.id,1),book(ev.id,1)]);
+    expect(results.map(r=>r.status).sort()).toEqual([201,409]);
+    expect(await seats(ev.id)).toBe(0);
+    const id=results.find(r=>r.status===201)!.body.id;
+    const cancelled=await Promise.all([cancel(id),cancel(id)]);
+    expect(cancelled.map(r=>r.status).sort()).toEqual([200,409]);
+    expect(await seats(ev.id)).toBe(1);
+    expect((await db.booking.findUniqueOrThrow({where:{id}})).status).toBe("CANCELLED");
+  });
+  it("closes both booking and cancellation when the event starts",async()=>{
+    const ev=await fixture();
+    const {body:b}=await book(ev.id,1).expect(201);
+    await db.event.update({where:{id:ev.id},data:{startsAt:new Date(0)}});
+    await book(ev.id,1).expect(409);
+    await cancel(b.id).expect(409);
+    expect(await seats(ev.id)).toBe(2);
   });
 });
