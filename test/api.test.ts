@@ -245,3 +245,10 @@ describe("booking ledger", () => {
     expect(await seats(ev.id)).toBe(2);
   });
 });
+
+it("identifies the duplicate field in the error returned to the editor",async()=>{
+  const ev=await fixture();
+  const res=await api.post("/api/events").set(bearer(adminToken)).send({...base,code:ev.code}).expect(409);
+  expect(res.body.error).toMatch(/event code/i);
+  expect(res.body.error).not.toMatch(/email/i);
+});
