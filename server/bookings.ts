@@ -1,15 +1,12 @@
 import { Router } from "express";
-import type { Booking, Prisma } from "@prisma/client";
+import type { Booking } from "@prisma/client";
 import { z } from "zod";
 import { db, Problem } from "./http";
+import { lockEvent } from "./inventory";
 import { quote } from "./purchase";
 
 export const bookings=Router();
 const present=(b:Booking)=>({...b,totalCents:b.totalCents.toNumber()});
-async function lockEvent(tx:Prisma.TransactionClient,id:string) {
-  await tx.$queryRaw`SELECT id FROM "Event" WHERE id=${id} FOR UPDATE`;
-  return tx.event.findUniqueOrThrow({where:{id}});
-}
 bookings.post("/events/:id/book",async(req,res)=>{
   const {tickets}=z.object({tickets:z.number().int().min(1)}).parse(req.body);
   const eventId=req.params.id,userId=res.locals.user.id;

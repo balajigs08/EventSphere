@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { z } from "zod";
+import { lockEvent } from "./inventory";
 import { admin, db, Problem } from "./http";
 const label=z.string().trim().min(1).max(120);
 const date=z.string().datetime({offset:true}).transform(s=>new Date(s));
@@ -32,8 +33,7 @@ events.post("/:id/add-seats",admin,async(req,res)=>{
   const {seats}=z.object({seats:capacity.min(1)}).parse(req.body);
   const id=String(req.params.id);
   const event=await db.$transaction(async tx=>{
-    await tx.$queryRaw`SELECT id FROM "Event" WHERE id=${id} FOR UPDATE`;
-    const current=await tx.event.findUniqueOrThrow({where:{id}});
+    const current=await lockEvent(tx,id);
     const reserved=await tx.booking.aggregate({where:{eventId:id,status:"CONFIRMED"},_sum:{tickets:true}});
     if(current.seats+(reserved._sum.tickets??0)+seats>1000000) throw new Problem(409,"Maximum event capacity is one million.");
     return tx.event.update({where:{id},data:{seats:{increment:seats}}});
@@ -43,7 +43,7 @@ events.post("/:id/add-seats",admin,async(req,res)=>{
 events.delete("/:id",admin,async(req,res)=>{
   const id=String(req.params.id);
   await db.$transaction(async tx=>{
-    await tx.$queryRaw`SELECT id FROM "Event" WHERE id=${id} FOR UPDATE`;
+    await lockEvent(tx,id);
     if(await tx.booking.count({where:{eventId:id}})) throw new Problem(409,"This event has booking history and cannot be deleted.");
     await tx.event.delete({where:{id}});
   });
