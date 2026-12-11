@@ -1,0 +1,1 @@
+Passed real browser registration, purchase, cancellation, inventory lifecycle and mobile width check.

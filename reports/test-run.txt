@@ -4,33 +4,33 @@ npm warn Unknown env config "http-proxy". This will stop working in the next maj
 > vitest run --coverage --reporter=default --reporter=junit --outputFile.junit=reports/junit.xml
 
 
- RUN  v3.2.4 /workspace/scratch/3ea762fe478a/EventSphere
+ RUN  v3.2.4 /tmp/es-clean
       Coverage enabled with v8
 
- ✓ test/api.test.ts (15 tests) 3204ms
-   ✓ identity > registers a customer, ignores an attempted role assignment and stores a hash  426ms
-   ✓ identity > rejects duplicate addresses after normalization  563ms
-   ✓ identity > validates registration, signs in, and rejects incorrect credentials  863ms
+ ✓ test/api.test.ts (16 tests) 3204ms
+   ✓ identity > registers a customer, ignores an attempted role assignment and stores a hash  424ms
+   ✓ identity > rejects duplicate addresses after normalization  468ms
+   ✓ identity > validates registration, signs in, and rejects incorrect credentials  912ms
  ✓ test/purchase.test.ts (8 tests) 4ms
- ✓ test/ui.test.tsx (6 tests) 939ms
+ ✓ test/ui.test.tsx (6 tests) 799ms
 
  Test Files  3 passed (3)
-      Tests  29 passed (29)
-   Start at  14:40:01
-   Duration  6.44s (transform 251ms, setup 66ms, collect 616ms, tests 4.15s, environment 442ms, prepare 275ms)
+      Tests  30 passed (30)
+   Start at  14:42:19
+   Duration  6.14s (transform 227ms, setup 67ms, collect 523ms, tests 4.01s, environment 415ms, prepare 333ms)
 
-JUNIT report written to /workspace/scratch/3ea762fe478a/EventSphere/reports/junit.xml
+JUNIT report written to /tmp/es-clean/reports/junit.xml
  % Coverage report from v8
 ---------------|---------|----------|---------|---------|-----------------------
 File           | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s     
 ---------------|---------|----------|---------|---------|-----------------------
-All files      |    94.5 |    90.38 |    82.6 |    94.5 |                       
- server        |   97.54 |    91.39 |     100 |   97.54 |                       
+All files      |   94.79 |    90.76 |    82.6 |   94.79 |                       
+ server        |   98.46 |    92.47 |     100 |   98.46 |                       
   app.ts       |     100 |       50 |     100 |     100 | 10                    
   auth.ts      |     100 |    85.71 |     100 |     100 | 20,54,63              
   bookings.ts  |     100 |      100 |     100 |     100 |                       
   events.ts    |     100 |      100 |     100 |     100 |                       
-  http.ts      |   84.61 |    80.95 |     100 |   84.61 | 37-39,44-48           
+  http.ts      |   89.36 |       85 |     100 |   89.36 | 39-43                 
   inventory.ts |     100 |      100 |     100 |     100 |                       
   purchase.ts  |     100 |      100 |     100 |     100 |                       
  web/src       |   93.11 |    89.82 |   77.14 |   93.11 |                       
