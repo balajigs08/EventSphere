@@ -27,7 +27,7 @@ export const errors: ErrorRequestHandler = (error, _req, res, _next) => {
   }
   if (error instanceof Prisma.PrismaClientKnownRequestError) {
     if (error.code === "P2002")
-      error = new Problem(409, "That email or event code already exists.");
+      error = new Problem(409, error.meta?.modelName === "Event" ? "That event code already exists." : "That email address is already registered.");
     if (error.code === "P2025") error = new Problem(404, "Record not found.");
     if (error.code === "P2003")
       error = new Problem(

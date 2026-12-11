@@ -112,6 +112,7 @@ function Dashboard({
               key={p}
               aria-current={page === p ? "page" : undefined}
               onClick={() => {
+                if (page !== p) setQuery("");
                 setPage(p);
                 setMessage("");
               }}
