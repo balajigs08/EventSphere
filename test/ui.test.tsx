@@ -155,12 +155,16 @@ it("offers creation, edits, capacity and deletion to administrators", async () =
 it("returns to an unfiltered catalogue when navigation clears the search form", async () => {
   start();
   await screen.findByText(ev.name);
-  fireEvent.change(screen.getByLabelText("Event name"), {target:{value:"jazz"}});
-  fireEvent.click(screen.getByRole("button",{name:"Search"}));
-  await waitFor(()=>expect(call.mock.calls.at(-1)?.[0]).toContain("name=jazz"));
-  fireEvent.click(screen.getByRole("button",{name:"My bookings"}));
+  fireEvent.change(screen.getByLabelText("Event name"), {
+    target: { value: "jazz" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Search" }));
+  await waitFor(() =>
+    expect(call.mock.calls.at(-1)?.[0]).toContain("name=jazz"),
+  );
+  fireEvent.click(screen.getByRole("button", { name: "My bookings" }));
   await screen.findByText("Ticket wallet");
-  fireEvent.click(screen.getByRole("button",{name:"Explore"}));
+  fireEvent.click(screen.getByRole("button", { name: "Explore" }));
   await screen.findByText(ev.name);
   expect(call.mock.calls.at(-1)?.[0]).toBe("/api/events");
 });

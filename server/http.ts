@@ -16,18 +16,21 @@ export const admin: RequestHandler = (_req, res, next) => {
 };
 export const errors: ErrorRequestHandler = (error, _req, res, _next) => {
   if (error instanceof ZodError) {
-    res
-      .status(400)
-      .json({
-        error: error.issues
-          .map((i) => i.path.join(".") + " " + i.message)
-          .join(", "),
-      });
+    res.status(400).json({
+      error: error.issues
+        .map((i) => i.path.join(".") + " " + i.message)
+        .join(", "),
+    });
     return;
   }
   if (error instanceof Prisma.PrismaClientKnownRequestError) {
     if (error.code === "P2002")
-      error = new Problem(409, error.meta?.modelName === "Event" ? "That event code already exists." : "That email address is already registered.");
+      error = new Problem(
+        409,
+        error.meta?.modelName === "Event"
+          ? "That event code already exists."
+          : "That email address is already registered.",
+      );
     if (error.code === "P2025") error = new Problem(404, "Record not found.");
     if (error.code === "P2003")
       error = new Problem(
@@ -44,9 +47,7 @@ export const errors: ErrorRequestHandler = (error, _req, res, _next) => {
           ? 413
           : 500;
   if (status === 500) console.error(error);
-  res
-    .status(status)
-    .json({
-      error: status === 500 ? "An unexpected error occurred." : error.message,
-    });
+  res.status(status).json({
+    error: status === 500 ? "An unexpected error occurred." : error.message,
+  });
 };

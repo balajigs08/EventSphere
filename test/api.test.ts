@@ -246,9 +246,51 @@ describe("booking ledger", () => {
   });
 });
 
-it("identifies the duplicate field in the error returned to the editor",async()=>{
-  const ev=await fixture();
-  const res=await api.post("/api/events").set(bearer(adminToken)).send({...base,code:ev.code}).expect(409);
+it("identifies the duplicate field in the error returned to the editor", async () => {
+  const ev = await fixture();
+  const res = await api
+    .post("/api/events")
+    .set(bearer(adminToken))
+    .send({ ...base, code: ev.code })
+    .expect(409);
   expect(res.body.error).toMatch(/event code/i);
   expect(res.body.error).not.toMatch(/email/i);
+});
+
+describe("inventory boundaries", () => {
+  it("rejects missing events, invalid seat additions and over-capacity releases", async () => {
+    await book("missing-event", 1).expect(404);
+    const ev = await fixture({ seats: 1000000 });
+    await book(ev.id, 1).expect(201);
+    for (const n of [0, -1, 1.5])
+      await api
+        .post("/api/events/" + ev.id + "/add-seats")
+        .set(bearer(adminToken))
+        .send({ seats: n })
+        .expect(400);
+    await api
+      .post("/api/events/" + ev.id + "/add-seats")
+      .set(bearer(adminToken))
+      .send({ seats: 1 })
+      .expect(409);
+    expect(await seats(ev.id)).toBe(999999);
+  });
+  it("filters out non-matching venues, categories, dates and prices independently", async () => {
+    const ev = await fixture({ name: "Filter " + prefix });
+    for (const q of [
+      { venue: "different" },
+      { category: "different" },
+      { from: "2099-01-01T00:00:00Z" },
+      { to: "2000-01-01T00:00:00Z" },
+      { minPriceCents: 12551 },
+      { maxPriceCents: 12549 },
+    ]) {
+      const res = await api
+        .get("/api/events/search")
+        .set(bearer(token))
+        .query({ name: ev.name, ...q })
+        .expect(200);
+      expect(res.body).toEqual([]);
+    }
+  });
 });

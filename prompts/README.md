@@ -1,0 +1,4 @@
+# Original AI records required before submission
+Add every AI conversation used for this assessment, including the conversation that produced this repository and any planning, debugging or review sessions. Save each tool's exact export here, or put its public share URL in a text file. If a tool cannot export or save its chat, paste the complete conversation and identify the tool. The assessment permits redacting credentials, personal information and local paths. Preserve everything else in its original form.
+
+This instruction file is not a conversation export. The generated repository has no verified public share URL for the active chat. Add the genuine record after the conversation ends, check that any link works signed out, commit it with the required co-author trailer when AI assisted, and regenerate the submission bundle.

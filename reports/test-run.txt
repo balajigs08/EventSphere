@@ -1,0 +1,43 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> eventsphere@1.0.0 coverage
+> vitest run --coverage --reporter=default --reporter=junit --outputFile.junit=reports/junit.xml
+
+
+ RUN  v3.2.4 /workspace/scratch/3ea762fe478a/EventSphere
+      Coverage enabled with v8
+
+ ✓ test/api.test.ts (15 tests) 3204ms
+   ✓ identity > registers a customer, ignores an attempted role assignment and stores a hash  426ms
+   ✓ identity > rejects duplicate addresses after normalization  563ms
+   ✓ identity > validates registration, signs in, and rejects incorrect credentials  863ms
+ ✓ test/purchase.test.ts (8 tests) 4ms
+ ✓ test/ui.test.tsx (6 tests) 939ms
+
+ Test Files  3 passed (3)
+      Tests  29 passed (29)
+   Start at  14:40:01
+   Duration  6.44s (transform 251ms, setup 66ms, collect 616ms, tests 4.15s, environment 442ms, prepare 275ms)
+
+JUNIT report written to /workspace/scratch/3ea762fe478a/EventSphere/reports/junit.xml
+ % Coverage report from v8
+---------------|---------|----------|---------|---------|-----------------------
+File           | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s     
+---------------|---------|----------|---------|---------|-----------------------
+All files      |    94.5 |    90.38 |    82.6 |    94.5 |                       
+ server        |   97.54 |    91.39 |     100 |   97.54 |                       
+  app.ts       |     100 |       50 |     100 |     100 | 10                    
+  auth.ts      |     100 |    85.71 |     100 |     100 | 20,54,63              
+  bookings.ts  |     100 |      100 |     100 |     100 |                       
+  events.ts    |     100 |      100 |     100 |     100 |                       
+  http.ts      |   84.61 |    80.95 |     100 |   84.61 | 37-39,44-48           
+  inventory.ts |     100 |      100 |     100 |     100 |                       
+  purchase.ts  |     100 |      100 |     100 |     100 |                       
+ web/src       |   93.11 |    89.82 |   77.14 |   93.11 |                       
+  App.tsx      |   98.01 |    98.63 |      75 |   98.01 | 20-23,218             
+  Auth.tsx     |   98.68 |    83.33 |     100 |   98.68 | 29                    
+  Dialog.tsx   |   84.72 |    89.74 |      60 |   84.72 | ...04,107-109,122-124 
+  Filters.tsx  |   92.75 |       70 |      50 |   92.75 | 12-16                 
+  Poster.tsx   |   93.54 |       75 |     100 |   93.54 | 13-16                 
+  model.ts     |      94 |    78.26 |     100 |      94 | 46-47,70              
+---------------|---------|----------|---------|---------|-----------------------

@@ -1,48 +1,56 @@
 generator client {
   provider = "prisma-client-js"
 }
+
 datasource db {
   provider = "postgresql"
-  url = env("DATABASE_URL")
+  url      = env("DATABASE_URL")
 }
+
 enum Role {
   CUSTOMER
   ADMIN
 }
+
 enum Status {
   CONFIRMED
   CANCELLED
 }
+
 model User {
-  id String @id @default(cuid())
-  email String @unique
-  hash String
-  role Role @default(CUSTOMER)
+  id       String    @id @default(cuid())
+  email    String    @unique
+  hash     String
+  role     Role      @default(CUSTOMER)
   bookings Booking[]
 }
+
 model Event {
-  id String @id @default(cuid())
-  code String @unique
-  name String
-  venue String
-  category String
-  startsAt DateTime @db.Timestamptz(3)
+  id         String    @id @default(cuid())
+  code       String    @unique
+  name       String
+  venue      String
+  category   String
+  startsAt   DateTime  @db.Timestamptz(3)
   priceCents Int
-  seats Int
-  bookings Booking[]
+  seats      Int
+  bookings   Booking[]
+
   @@index([startsAt])
 }
+
 model Booking {
-  id String @id @default(cuid())
-  userId String
-  eventId String
-  user User @relation(fields:[userId], references:[id], onDelete:Restrict)
-  event Event @relation(fields:[eventId], references:[id], onDelete:Restrict)
-  tickets Int
+  id             String   @id @default(cuid())
+  userId         String
+  eventId        String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Restrict)
+  event          Event    @relation(fields: [eventId], references: [id], onDelete: Restrict)
+  tickets        Int
   unitPriceCents Int
-  totalCents Decimal @db.Decimal(16,0)
-  bookedAt DateTime @default(now()) @db.Timestamptz(3)
-  status Status @default(CONFIRMED)
+  totalCents     Decimal  @db.Decimal(16, 0)
+  bookedAt       DateTime @default(now()) @db.Timestamptz(3)
+  status         Status   @default(CONFIRMED)
+
   @@index([userId, bookedAt])
   @@index([eventId])
 }

@@ -10,7 +10,8 @@
     "db:deploy": "prisma migrate deploy",
     "test": "vitest run",
     "coverage": "vitest run --coverage",
-    "build": "prisma generate && tsc --noEmit && vite build --config web/vite.config.ts"
+    "build": "prisma generate && tsc --noEmit && vite build --config web/vite.config.ts",
+    "db:test:deploy": "node --env-file-if-exists=.env --import tsx scripts/migrate-test.ts"
   },
   "dependencies": {
     "@prisma/client": "6.19.0",
@@ -41,5 +42,8 @@
     "typescript": "5.9.2",
     "vite": "6.3.6",
     "vitest": "3.2.4"
+  },
+  "engines": {
+    "node": ">=24 <25"
   }
 }
