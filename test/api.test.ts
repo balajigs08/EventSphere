@@ -36,3 +36,49 @@ describe("identity", () => {
     await api.get("/api/events/search").set("Authorization","Bearer invalid").expect(401);
   });
 });
+
+const base = {name:"Night Signals",category:"Music",venue:"Courtyard",startsAt:new Date(Date.now()+7*86400000).toISOString(),priceCents:12550,seats:3};
+let adminToken:string;
+const bearer = (value:string) => ({Authorization:"Bearer "+value});
+let seq=0;
+const code = () => prefix.toUpperCase()+"-"+(++seq);
+const fixture = (data:Partial<typeof base>={}) => db.event.create({data:{...base,...data,code:code()}});
+beforeAll(async()=>{
+  const adminCred={...credentials,email:prefix+"-admin@example.test"};
+  const res=await api.post("/api/auth/register").send(adminCred);
+  await db.user.update({where:{email:adminCred.email},data:{role:"ADMIN"}});
+  adminToken=res.body.token;
+});
+afterAll(async()=>{await db.event.deleteMany({where:{code:{startsWith:prefix.toUpperCase()}}});await db.$disconnect();});
+describe("event catalogue",()=>{
+  it("restricts every inventory management operation to administrators",async()=>{
+    const ev=await fixture();
+    for (const r of [api.post("/api/events"),api.put("/api/events/"+ev.id),api.delete("/api/events/"+ev.id),api.post("/api/events/"+ev.id+"/add-seats")])
+      await r.set(bearer(token)).send({}).expect(403);
+  });
+  it("creates, revises, adds seats and removes an event",async()=>{
+    const data={...base,code:code()};
+    const created=await api.post("/api/events").set(bearer(adminToken)).send(data).expect(201);
+    const path="/api/events/"+created.body.id;
+    await api.put(path).set(bearer(adminToken)).send({name:"New title"}).expect(200);
+    expect((await api.post(path+"/add-seats").set(bearer(adminToken)).send({seats:2}).expect(200)).body.seats).toBe(5);
+    await api.delete(path).set(bearer(adminToken)).expect(204);
+    expect(await db.event.count({where:{id:created.body.id}})).toBe(0);
+  });
+  it("rejects duplicate codes on create and update",async()=>{
+    const a=await fixture(), b=await fixture();
+    await api.post("/api/events").set(bearer(adminToken)).send({...base,code:a.code.toLowerCase()}).expect(409);
+    await api.put("/api/events/"+b.id).set(bearer(adminToken)).send({code:a.code}).expect(409);
+  });
+  it("lists upcoming events and combines all search criteria inclusively",async()=>{
+    const name="Search "+prefix;
+    const a=await fixture({name}), past=await fixture({name,startsAt:"2000-01-01T00:00:00Z"});
+    await fixture({name,priceCents:13000});
+    const list=await api.get("/api/events").set(bearer(token)).expect(200);
+    expect(list.body.map((e:{id:string})=>e.id)).not.toContain(past.id);
+    const search=await api.get("/api/events/search").set(bearer(token)).query({name:name.toLowerCase(),venue:"court",category:"music",from:base.startsAt,to:base.startsAt,minPriceCents:12550,maxPriceCents:12550}).expect(200);
+    expect(search.body.map((e:{id:string})=>e.id)).toEqual([a.id]);
+    await api.get("/api/events/search").set(bearer(token)).query({from:"oops"}).expect(400);
+    await api.get("/api/events/search").set(bearer(token)).query({minPriceCents:20,maxPriceCents:10}).expect(400);
+  });
+});
