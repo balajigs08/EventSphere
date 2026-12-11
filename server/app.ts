@@ -1,3 +1,4 @@
+import { bookings } from "./bookings";
 import { events } from "./events";
 import express from "express";
 import { identity } from "./auth";
@@ -10,6 +11,7 @@ export function createApp() {
   app.use("/api/auth",auth.router);
   app.use("/api",auth.protect);
   app.use("/api/events",events);
+  app.use("/api",bookings);
   app.use(errors);
   return app;
 }

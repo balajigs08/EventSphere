@@ -41,6 +41,11 @@ events.post("/:id/add-seats",admin,async(req,res)=>{
   res.json(event);
 });
 events.delete("/:id",admin,async(req,res)=>{
-  await db.event.delete({where:{id:String(req.params.id)}});
+  const id=String(req.params.id);
+  await db.$transaction(async tx=>{
+    await tx.$queryRaw`SELECT id FROM "Event" WHERE id=${id} FOR UPDATE`;
+    if(await tx.booking.count({where:{eventId:id}})) throw new Problem(409,"This event has booking history and cannot be deleted.");
+    await tx.event.delete({where:{id}});
+  });
   res.sendStatus(204);
 });
