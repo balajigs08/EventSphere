@@ -44,6 +44,20 @@
    git clone ..\Balaji-G-S.bundle ..\EventSphere-review
    ```
 
-6. Submit the verified bundle through the employer's actual submission channel, or share the public repository URL. If using GitHub, create an empty repository and run `git remote add origin <your-repository-url>` followed by `git push -u origin main`. Check the **Actions** tab for a successful hosted verification run.
+6. Submit the verified Git bundle or GitHub repository URL through Incubyte's official assessment submission channel. Confirm that the reviewers have access to the repository.
 
-No submission has been sent to Incubyte. The supplied bundle represents the commits available at packaging time. The active conversation must be added to the final submission.
+### Current submission status — 12 December 2026
+
+- GitHub repository: https://github.com/balajigs08/EventSphere
+- Live application: https://eventsphere-j8e0.onrender.com/
+- GitHub Actions CI/CD: https://github.com/balajigs08/EventSphere/actions/runs/48978402570
+- Automated testing: 31 tests passed.
+- Line coverage: 90.63%.
+- Hosted CI/CD verification: Passed.
+- Production deployment: Successful.
+- Post-deployment database persistence: Verified.
+- Original AI conversation links: Added to the prompts directory.
+
+Final AI conversation review, credential security verification, repository accessibility and final bundle generation must be completed before submission.
+
+No assessment submission has been sent to Incubyte yet.

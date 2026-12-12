@@ -1,5 +1,19 @@
 # EventSphere — Event Ticket Booking System
 
+## Live Deployment
+
+- **Live Application:** [EventSphere](https://eventsphere-j8e0.onrender.com/)
+- **GitHub Repository:** [Source Code](https://github.com/balajigs08/EventSphere)
+- **CI/CD Pipeline:** [GitHub Actions](https://github.com/balajigs08/EventSphere/actions)
+- **Application Hosting:** Render
+- **Cloud Database:** Neon PostgreSQL
+- **Deployment Status:** Successfully deployed and manually verified on 12 December 2026.
+
+The application is hosted on Render's free tier. The initial request after inactivity may take 50 seconds or longer.
+
+Customers can create an account directly from the live application. Administrator credentials are kept private.
+
+
 EventSphere lets customers discover upcoming events, reserve a quantity of tickets at a quoted price, and manage their bookings. Administrators publish events and manage inventory. This is an original full-stack implementation for the Incubyte Software Craftsperson Apprenticeship kata.
 
 ![Desktop discovery showing music, design and sports events](docs/screenshots/explore.png)

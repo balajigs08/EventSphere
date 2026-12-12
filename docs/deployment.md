@@ -42,7 +42,46 @@ The `Verify EventSphere` workflow installs locked packages, builds the app, appl
 
 For optional continuous delivery, add the Render deploy-hook URL as a GitHub production environment secret named `RENDER_DEPLOY_HOOK`. Restrict the environment to authorized deployers and disable duplicate host-side automatic deployment if you want verification to gate releases. Run the workflow manually on main and select the deploy input. A successful verification job permits the deployment request. Check the deployment result and application URL in Render.
 
-The workflow passed actionlint locally. The build, migration and coverage commands were exercised from a fresh clone with PostgreSQL. Hosting, a GitHub-hosted workflow run and a production deployment require a configured remote and credentials and were not executed for this package.
+### Hosted CI/CD verification — 12 December 2026
+
+- GitHub Actions verification completed successfully.
+- All 31 automated tests passed.
+- Production build and PostgreSQL migrations passed.
+- JUnit test results and HTML coverage artifacts were generated.
+- Production environment configured with deployment restricted to the main branch.
+- Render deployment hook configured as an encrypted GitHub environment secret.
+- Manually triggered GitHub Actions workflow completed both verification and deployment jobs successfully.
+- Render redeployment completed successfully in 1 minute and 11 seconds.
+- PostgreSQL data persisted across redeployment.
+
+### Test coverage
+
+| Metric | Coverage |
+|---|---:|
+| Statements | 88.58% |
+| Branches | 81.42% |
+| Functions | 87.20% |
+| Lines | 90.63% |
+
+### Production verification
+
+- Customer authentication and event discovery verified.
+- Name, category, price, date and venue filters verified.
+- Ticket booking and cancellation verified.
+- Seat inventory reduction and restoration verified.
+- Administrator event creation, editing, inventory addition and deletion verified.
+- Existing booking history persisted after redeployment.
+- All six original events remained available in the catalogue.
+
+### Deployment links
+
+- [Live application](https://eventsphere-j8e0.onrender.com/)
+- [GitHub repository](https://github.com/balajigs08/EventSphere)
+- [Successful CI/CD workflow](https://github.com/balajigs08/EventSphere/actions/runs/48978402570)
+
+The application runs on Render with Neon PostgreSQL. The free hosting instance may experience cold-start delays after inactivity.
+
+A non-blocking Node.js 20 deprecation warning was reported for GitHub Actions dependencies. Both workflow jobs completed successfully.
 
 ### Latest local verification — 12 December 2026
 
@@ -56,6 +95,3 @@ The workflow passed actionlint locally. The build, migration and coverage comman
   for Prisma 7.
 
 The latest changes have been verified locally on Windows.
-A fresh-clone verification of the upgraded version,
-GitHub-hosted CI execution and live production deployment
-remain separate verification steps.

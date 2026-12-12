@@ -1,4 +1,19 @@
-# Original AI records required before submission
-Add every AI conversation used for this assessment, including the conversation that produced this repository and any planning, debugging or review sessions. Save each tool's exact export here, or put its public share URL in a text file. If a tool cannot export or save its chat, paste the complete conversation and identify the tool. The assessment permits redacting credentials, personal information and local paths. Preserve everything else in its original form.
+# AI Conversation Records
 
-This instruction file is not a conversation export. The generated repository has no verified public share URL for the active chat. Add the genuine record after the conversation ends, check that any link works signed out, commit it with the required co-author trailer when AI assisted, and regenerate the submission bundle.
+This directory contains original AI conversation references used during the EventSphere assessment.
+
+| File | Purpose |
+|---|---|
+| `chatgpt-planning.txt` | Assessment analysis, technology selection and architecture planning. |
+| `chatgpt-development.txt` | AI-assisted implementation, TDD, testing and documentation. |
+| `chatgpt-verification.txt` | Local verification, troubleshooting, deployment and submission preparation. |
+
+The conversation references are provided for transparency and traceability.
+
+The assessment permits redaction of credentials, personal information and local paths. All other conversation content must be preserved in its original form.
+
+Before submission, verify that all conversation links are accessible while signed out, include any additional AI-assisted sessions and ensure that the verification record covers the completed work.
+
+All AI-assisted Git commits must contain the required co-author trailer.
+
+This README is an index of conversation records, not a replacement for the original conversations.
