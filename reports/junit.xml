@@ -1,69 +1,73 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<testsuites name="vitest tests" tests="30" failures="0" errors="0" time="4.00762968">
-    <testsuite name="test/api.test.ts" timestamp="2026-12-11T14:42:26.282Z" hostname="bfa88f336196" tests="16" failures="0" errors="0" skipped="0" time="3.204389585">
-        <testcase classname="test/api.test.ts" name="identity &gt; registers a customer, ignores an attempted role assignment and stores a hash" time="0.424342583">
+<testsuites name="vitest tests" tests="31" failures="0" errors="0" time="8.0295011">
+    <testsuite name="test/api.test.ts" timestamp="2026-12-12T04:36:07.067Z" hostname="blj08s" tests="16" failures="0" errors="0" skipped="0" time="7.1810736">
+        <testcase classname="test/api.test.ts" name="identity &gt; registers a customer, ignores an attempted role assignment and stores a hash" time="1.2096372">
         </testcase>
-        <testcase classname="test/api.test.ts" name="identity &gt; rejects duplicate addresses after normalization" time="0.467854248">
+        <testcase classname="test/api.test.ts" name="identity &gt; rejects duplicate addresses after normalization" time="1.4597055">
         </testcase>
-        <testcase classname="test/api.test.ts" name="identity &gt; validates registration, signs in, and rejects incorrect credentials" time="0.911911042">
+        <testcase classname="test/api.test.ts" name="identity &gt; validates registration, signs in, and rejects incorrect credentials" time="2.285309">
         </testcase>
-        <testcase classname="test/api.test.ts" name="identity &gt; requires a valid bearer token for event discovery" time="0.009390079">
+        <testcase classname="test/api.test.ts" name="identity &gt; requires a valid bearer token for event discovery" time="0.0108971">
         </testcase>
-        <testcase classname="test/api.test.ts" name="event catalogue &gt; restricts every inventory management operation to administrators" time="0.025804051">
+        <testcase classname="test/api.test.ts" name="event catalogue &gt; restricts every inventory management operation to administrators" time="0.0392501">
         </testcase>
-        <testcase classname="test/api.test.ts" name="event catalogue &gt; creates, revises, adds seats and removes an event" time="0.039426218">
+        <testcase classname="test/api.test.ts" name="event catalogue &gt; creates, revises, adds seats and removes an event" time="0.0946923">
         </testcase>
-        <testcase classname="test/api.test.ts" name="event catalogue &gt; rejects duplicate codes on create and update" time="0.013755075">
+        <testcase classname="test/api.test.ts" name="event catalogue &gt; rejects duplicate codes on create and update" time="0.0874249">
         </testcase>
-        <testcase classname="test/api.test.ts" name="event catalogue &gt; lists upcoming events and combines all search criteria inclusively" time="0.026134266">
+        <testcase classname="test/api.test.ts" name="event catalogue &gt; lists upcoming events and combines all search criteria inclusively" time="0.1153868">
         </testcase>
-        <testcase classname="test/api.test.ts" name="booking ledger &gt; records immutable purchase values and isolates each user&apos;s history" time="0.033235121">
+        <testcase classname="test/api.test.ts" name="booking ledger &gt; records immutable purchase values and isolates each user&apos;s history" time="0.0678967">
         </testcase>
-        <testcase classname="test/api.test.ts" name="booking ledger &gt; rejects invalid requests without touching inventory" time="0.02362079">
+        <testcase classname="test/api.test.ts" name="booking ledger &gt; rejects invalid requests without touching inventory" time="0.0407392">
         </testcase>
-        <testcase classname="test/api.test.ts" name="booking ledger &gt; serializes purchases for the last seat and repeated cancellation" time="0.032496231">
+        <testcase classname="test/api.test.ts" name="booking ledger &gt; serializes purchases for the last seat and repeated cancellation" time="0.0978831">
         </testcase>
-        <testcase classname="test/api.test.ts" name="booking ledger &gt; closes both booking and cancellation when the event starts" time="0.028497293">
+        <testcase classname="test/api.test.ts" name="booking ledger &gt; closes both booking and cancellation when the event starts" time="0.0313284">
         </testcase>
-        <testcase classname="test/api.test.ts" name="identifies the duplicate field in the error returned to the editor" time="0.005933784">
+        <testcase classname="test/api.test.ts" name="identifies the duplicate field in the error returned to the editor" time="0.0099987">
         </testcase>
-        <testcase classname="test/api.test.ts" name="inventory boundaries &gt; rejects missing events, invalid seat additions and over-capacity releases" time="0.031038186">
+        <testcase classname="test/api.test.ts" name="inventory boundaries &gt; rejects missing events, invalid seat additions and over-capacity releases" time="0.0444487">
         </testcase>
-        <testcase classname="test/api.test.ts" name="inventory boundaries &gt; filters out non-matching venues, categories, dates and prices independently" time="0.065662334">
+        <testcase classname="test/api.test.ts" name="inventory boundaries &gt; filters out non-matching venues, categories, dates and prices independently" time="0.0395106">
         </testcase>
-        <testcase classname="test/api.test.ts" name="removes a booked event from sale and preserves the owner&apos;s ticket and cancellation rights" time="0.057378947">
-        </testcase>
-    </testsuite>
-    <testsuite name="test/purchase.test.ts" timestamp="2026-12-11T14:42:26.291Z" hostname="bfa88f336196" tests="8" failures="0" errors="0" skipped="0" time="0.004486364">
-        <testcase classname="test/purchase.test.ts" name="price uses whole minor units at purchase, including the final seat" time="0.001305578">
-        </testcase>
-        <testcase classname="test/purchase.test.ts" name="reject ticket count 0" time="0.000944367">
-        </testcase>
-        <testcase classname="test/purchase.test.ts" name="reject ticket count -1" time="0.000178704">
-        </testcase>
-        <testcase classname="test/purchase.test.ts" name="reject ticket count 1.5" time="0.000082261">
-        </testcase>
-        <testcase classname="test/purchase.test.ts" name="reject ticket count NaN" time="0.000041653">
-        </testcase>
-        <testcase classname="test/purchase.test.ts" name="reject ticket count Infinity" time="0.000031775">
-        </testcase>
-        <testcase classname="test/purchase.test.ts" name="reject insufficient capacity" time="0.000139821">
-        </testcase>
-        <testcase classname="test/purchase.test.ts" name="sales close exactly at start" time="0.000193705">
+        <testcase classname="test/api.test.ts" name="removes a booked event from sale and preserves the owner&apos;s ticket and cancellation rights" time="0.0647093">
         </testcase>
     </testsuite>
-    <testsuite name="test/ui.test.tsx" timestamp="2026-12-11T14:42:26.295Z" hostname="bfa88f336196" tests="6" failures="0" errors="0" skipped="0" time="0.798753731">
-        <testcase classname="test/ui.test.tsx" name="registers, opens discovery and shows the returned event" time="0.210572606">
+    <testsuite name="test/purchase.test.ts" timestamp="2026-12-12T04:36:07.075Z" hostname="blj08s" tests="8" failures="0" errors="0" skipped="0" time="0.0059951">
+        <testcase classname="test/purchase.test.ts" name="price uses whole minor units at purchase, including the final seat" time="0.0023955">
         </testcase>
-        <testcase classname="test/ui.test.tsx" name="quotes a quantity, confirms the purchase and opens personal bookings" time="0.234632002">
+        <testcase classname="test/purchase.test.ts" name="reject ticket count 0" time="0.0005835">
         </testcase>
-        <testcase classname="test/ui.test.tsx" name="disables sales on sold-out or started events and hides admin tools" time="0.051589954">
+        <testcase classname="test/purchase.test.ts" name="reject ticket count -1" time="0.0001175">
         </testcase>
-        <testcase classname="test/ui.test.tsx" name="applies filters to the catalogue and reports service errors" time="0.057484006">
+        <testcase classname="test/purchase.test.ts" name="reject ticket count 1.5" time="0.0000877">
         </testcase>
-        <testcase classname="test/ui.test.tsx" name="offers creation, edits, capacity and deletion to administrators" time="0.157223804">
+        <testcase classname="test/purchase.test.ts" name="reject ticket count NaN" time="0.0000882">
         </testcase>
-        <testcase classname="test/ui.test.tsx" name="returns to an unfiltered catalogue when navigation clears the search form" time="0.085749192">
+        <testcase classname="test/purchase.test.ts" name="reject ticket count Infinity" time="0.0000657">
+        </testcase>
+        <testcase classname="test/purchase.test.ts" name="reject insufficient capacity" time="0.0001463">
+        </testcase>
+        <testcase classname="test/purchase.test.ts" name="sales close exactly at start" time="0.0001107">
+        </testcase>
+    </testsuite>
+    <testsuite name="test/timezone.test.ts" timestamp="2026-12-12T04:36:07.078Z" hostname="blj08s" tests="1" failures="0" errors="0" skipped="0" time="0.1289723">
+        <testcase classname="test/timezone.test.ts" name="database timezone &gt; uses UTC and preserves timestamp values" time="0.127059">
+        </testcase>
+    </testsuite>
+    <testsuite name="test/ui.test.tsx" timestamp="2026-12-12T04:36:07.079Z" hostname="blj08s" tests="6" failures="0" errors="0" skipped="0" time="0.7134601">
+        <testcase classname="test/ui.test.tsx" name="registers, opens discovery and shows the returned event" time="0.1877132">
+        </testcase>
+        <testcase classname="test/ui.test.tsx" name="quotes a quantity, confirms the purchase and opens personal bookings" time="0.1709583">
+        </testcase>
+        <testcase classname="test/ui.test.tsx" name="disables sales on sold-out or started events and hides admin tools" time="0.0638777">
+        </testcase>
+        <testcase classname="test/ui.test.tsx" name="applies filters to the catalogue and reports service errors" time="0.0680221">
+        </testcase>
+        <testcase classname="test/ui.test.tsx" name="offers creation, edits, capacity and deletion to administrators" time="0.1299202">
+        </testcase>
+        <testcase classname="test/ui.test.tsx" name="returns to an unfiltered catalogue when navigation clears the search form" time="0.0912092">
         </testcase>
     </testsuite>
 </testsuites>

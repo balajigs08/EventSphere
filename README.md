@@ -58,25 +58,90 @@ Install Git, Node.js **24.x** with npm, PostgreSQL **16 or newer**, and VS Code.
 npm run db:test:deploy
 npm test
 npm run coverage
+npm audit
+npm audit --omit=dev
 ```
 
-Tests use the isolated `TEST_DATABASE_URL`, which must end in `_test`. They create uniquely named fixtures and clean up their own rows. PostgreSQL must be running. After coverage finishes, open `coverage/index.html` to explore individual source lines.
+Tests use the isolated `TEST_DATABASE_URL`, which must end in `_test`.
+They create uniquely named fixtures and clean up their own rows.
+PostgreSQL must be running. After coverage finishes, open
+`coverage/index.html` to explore individual source lines.
 
-| Evidence from the clean-clone run | Result |
+### Verification results — 12 December 2026
+
+| Verification | Result |
 |---|---:|
 | Purchase policy unit tests | 8 passed |
 | Supertest HTTP integration tests using PostgreSQL | 16 passed |
 | React Testing Library interaction tests | 6 passed |
-| Total | **30 passed** |
-| V8 line / statement coverage | **94.79%** |
-| Branch coverage | **90.76%** |
-| Function coverage | **82.60%** |
+| Timezone regression test | 1 passed |
+| Total automated tests | **31 passed** |
+| Failed tests | **0** |
+| Line coverage | **90.63%** |
+| Statement coverage | **88.58%** |
+| Branch coverage | **81.42%** |
+| Function coverage | **87.20%** |
+| Full dependency audit | **0 reported vulnerabilities** |
+| Production dependency audit | **0 reported vulnerabilities** |
+| Production build | Passed |
+| Test database migration verification | Passed |
 
-The tested scope is backend and frontend application source. Coverage excludes process startup and React mounting. Build files, migrations and seeding are verified separately through the clean setup. Browser screenshots are evidence of a separate live smoke run. That run is outside the coverage calculation.
+The latest results were generated locally on Windows after
+dependency security upgrades and the timezone correction.
+Coverage is reported using Vitest and V8.
 
-[Actual terminal output](reports/test-run.txt) · [JUnit results](reports/junit.xml) · [Machine-readable coverage](reports/coverage-summary.json) · [Browsable coverage](reports/coverage/index.html)
+The tested scope includes backend and frontend application source.
+Coverage excludes process startup and React mounting.
+Manual browser verification is separate from automated coverage.
+
+### Verification reports
+
+- [Actual terminal output](reports/test-run.txt)
+- [JUnit results](reports/junit.xml)
+- [Machine-readable coverage](reports/coverage-summary.json)
+- [Browsable HTML coverage](reports/coverage/index.html)
+- [Full dependency audit](reports/npm-audit.json)
+- [Production dependency audit](reports/npm-audit-production.json)
+- [Browser smoke test](reports/browser-smoke.txt)
+
+The npm audit results reflect the known dependency advisories
+reported at the time of verification and are not a guarantee
+that the application is free of all security defects.
+
 
 ## Architecture and decisions
+
+### Technology stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React 19, TypeScript, Tailwind CSS |
+| Backend | Node.js 24, Express 5 |
+| Database | PostgreSQL |
+| ORM | Prisma 7.10.1 |
+| Database driver | pg and Prisma PostgreSQL adapter |
+| Validation | Zod 4.6.7 |
+| Authentication | JWT and bcryptjs |
+| Build tooling | Vite 6.4.6 |
+| Testing | Vitest 5.1.2, Supertest, React Testing Library |
+| Coverage | V8 |
+| CI/CD | GitHub Actions |
+
+### Security and database compatibility
+
+Dependencies were upgraded to address reported npm security
+advisories. Prisma was migrated to version 7 with an explicit
+PostgreSQL driver adapter and generated client.
+
+The database client configures PostgreSQL sessions to use UTC,
+while the frontend presents event and booking timestamps in the
+viewer's local timezone. A regression test verifies timezone
+handling.
+
+A scoped dependency override pins Effect to version 3.22.1
+under @prisma/config. Both full and production npm audits
+reported zero vulnerabilities after the upgrades.
+
 
 | Area | Responsibility |
 |---|---|

@@ -1,1 +1,20 @@
 Passed real browser registration, purchase, cancellation, inventory lifecycle and mobile width check.
+
+Manual browser regression verification
+Date: 2026-12-12
+Environment: Windows, Chrome, localhost:4000
+
+PASS - Event listing renders successfully.
+PASS - Existing event dates display correctly in local time.
+PASS - Admin creates an event for 25 Jan 2027 at 10:30 AM.
+PASS - Created event displays the expected local start time.
+PASS - Booking one ticket at INR 500 succeeds.
+PASS - Available seats decrease from 20 to 19.
+PASS - Confirmed booking appears in booking history.
+PASS - Booking cancellation updates status to CANCELLED.
+PASS - Available seats return from 19 to 20.
+PASS - Admin event deletion reports success.
+PASS - Sold-out event displays a disabled booking button.
+
+Evidence: Applicant-performed manual browser testing
+and screenshots from the development conversation.

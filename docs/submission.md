@@ -7,7 +7,14 @@
 - Fresh repository with real chronological commits, descriptive red/green/refactor history and AI co-author trailers.
 - Eleven API routes, customer and administrator roles, schema, migrations, seed, frontend, API reference, Windows setup and deployment guide.
 - Database-backed checks for overbooking and duplicate cancellation, immutable price snapshots, and preserving tickets when an event is removed.
-- Actual clean-clone test output, JUnit, coverage summary and browsable HTML coverage. Screenshots captured from a running application.
+- Actual local regression test output, JUnit results, coverage
+  summary, browsable HTML coverage and dependency audit reports
+  from the upgraded application.
+- Manual browser regression evidence and screenshots captured
+  from a running application.
+- Final clean-clone verification of the upgraded version is
+  required before submission.
+
 - CI/CD workflow with local static validation and a local run of the build, migration and test commands.
 - The applicant-supplied planning chat URL in `prompts/chatgpt-planning.txt`.
 
