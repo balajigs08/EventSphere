@@ -1,10 +1,11 @@
 import { randomUUID } from "node:crypto";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import request from "supertest";
-import { PrismaClient } from "@prisma/client";
+import { createDbClient } from "../server/db-client";
+import { testDatabaseUrl } from "../scripts/test-database";
 import { createApp } from "../server/app";
 
-const db = new PrismaClient();
+const db = createDbClient(testDatabaseUrl());
 const api = request(createApp());
 const prefix = randomUUID().slice(0, 8);
 const credentials = {

@@ -1,7 +1,7 @@
-import { PrismaClient } from "@prisma/client";
+import { createDbClient } from "../server/db-client";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
-const db = new PrismaClient();
+const db = createDbClient();
 async function seed() {
   const email = z
     .string()

@@ -1,7 +1,8 @@
-import { Prisma, PrismaClient } from "@prisma/client";
+import { Prisma } from "../generated/prisma/client";
+import { createDbClient } from "./db-client";
 import type { ErrorRequestHandler, RequestHandler } from "express";
 import { ZodError } from "zod";
-export const db = new PrismaClient();
+export const db = createDbClient();
 export class Problem extends Error {
   status: number;
   constructor(status: number, message: string) {

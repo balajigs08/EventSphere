@@ -1,5 +1,5 @@
 import { Router } from "express";
-import type { Booking } from "@prisma/client";
+import type { Booking } from "../generated/prisma/client";
 import { z } from "zod";
 import { db, Problem } from "./http";
 import { lockEvent } from "./inventory";
